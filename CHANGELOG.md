@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 ### Added
 
 - Countdown widget that shows the number of days until a date, in your own words
+- Release workflow that signs the Firefox add-on as "Tabliss (homelab)" and publishes it on GitHub releases
+
+### Changed
+
+- Error reports to Sentry are turned off in this fork
+- The add-on version now comes from package.json
 
 ### Fixed
 

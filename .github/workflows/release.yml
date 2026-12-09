@@ -1,0 +1,77 @@
+name: Release
+
+# Release with: npm version <patch|minor|major> && git push --follow-tags
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  firefox:
+    name: Sign and release Firefox add-on
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Check tag matches package.json version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          if [ -z "$UNSPLASH_API_KEY" ]; then
+            echo "::warning::UNSPLASH_API_KEY secret is not set, the Unsplash background will not load"
+          fi
+          npm run build:firefox
+        env:
+          GIPHY_API_KEY: ${{ secrets.GIPHY_API_KEY }}
+          UNSPLASH_API_KEY: ${{ secrets.UNSPLASH_API_KEY }}
+
+      - name: Lint
+        run: npx --yes web-ext@10.8.0 lint --source-dir dist/firefox --self-hosted
+
+      # Unlisted: Mozilla signs it automatically, but it is not listed on
+      # addons.mozilla.org. Firefox updates it through updates.json below.
+      - name: Sign with Mozilla (unlisted)
+        run: >
+          npx --yes web-ext@10.8.0 sign
+          --channel unlisted
+          --source-dir dist/firefox
+          --artifacts-dir web-ext-artifacts
+          --approval-timeout 900000
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.MOZILLA_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.MOZILLA_API_SECRET }}
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          xpi="tabliss-homelab-$VERSION.xpi"
+          mv web-ext-artifacts/*.xpi "$xpi"
+
+          id=$(node -p 'require("./target/firefox/manifest.json").browser_specific_settings.gecko.id')
+          link="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$xpi"
+          jq -n --arg id "$id" --arg version "$VERSION" --arg link "$link" \
+            '{addons: {($id): {updates: [{version: $version, update_link: $link}]}}}' \
+            > updates.json
+
+          gh release create "$GITHUB_REF_NAME" "$xpi" updates.json \
+            --title "$GITHUB_REF_NAME" --generate-notes --latest
