@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/).
 
+## [2.7.0](https://github.com/jarnedel-homelab/tabliss/compare/v2.6.0...v2.7.0) (2026-12-09)
+
+
+### Features
+
+* add Countdown widget that shows the days until a date in your own words ([36a5f89](https://github.com/jarnedel-homelab/tabliss/commit/36a5f892f6b5683a892e76c834c699e7158c4ee4))
+* sign the Firefox add-on as Tabliss (homelab) and release it automatically with release-please ([36a5f89](https://github.com/jarnedel-homelab/tabliss/commit/36a5f892f6b5683a892e76c834c699e7158c4ee4))
+
+
+### Bug Fixes
+
+* turn off Sentry error reports, which would go to the upstream author ([36a5f89](https://github.com/jarnedel-homelab/tabliss/commit/36a5f892f6b5683a892e76c834c699e7158c4ee4))
+* update IP Info widget with a more reliable service and more frequent updates ([36a5f89](https://github.com/jarnedel-homelab/tabliss/commit/36a5f892f6b5683a892e76c834c699e7158c4ee4))
+
 ## [2.6.0] - 2022-04-25
 
 ### Added
