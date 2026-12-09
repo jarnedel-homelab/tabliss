@@ -11,17 +11,19 @@
 This fork adds a Countdown widget and publishes the Firefox add-on as
 **Tabliss (homelab)**, signed by Mozilla as an unlisted add-on.
 
-To release, bump the version and push the tag:
+Releases are automated with [release-please](https://github.com/googleapis/release-please).
+Write commit messages (or squash-merge PR titles) as
+[Conventional Commits](https://www.conventionalcommits.org): `fix:` makes a
+patch release, `feat:` a minor one, and `feat!:` or `BREAKING CHANGE:` a major one.
 
-```sh
-npm version minor   # or patch / major
-git push --follow-tags
-```
+1. Every push to `main` updates an open release PR with the next version and
+   its changelog.
+2. Merging the release PR tags the release. The `Release` workflow then tests,
+   builds and signs the add-on, and attaches the signed `.xpi` and
+   `updates.json` to the GitHub release.
 
-The `Release` workflow then tests, builds and signs the add-on, and attaches the
-signed `.xpi` and `updates.json` to a GitHub release. Firefox checks
-`updates.json` and updates installed copies by itself. Install the first version
-by opening the `.xpi` from the latest release in Firefox.
+Firefox checks `updates.json` and updates installed copies by itself. Install
+the first version by opening the `.xpi` from the latest release in Firefox.
 
 Repository secrets used by the workflow:
 
