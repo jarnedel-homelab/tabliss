@@ -1,13 +1,16 @@
 {
   "manifest_version": 2,
-  "name": "Tabliss",
+  "name": "Tabliss (homelab)",
   "short_name": "Tabliss",
-  "version": "2.6.0",
   "description": "A beautiful New Tab page with many customisable backgrounds and widgets that does not require any permissions.",
-  "applications": {
+  "browser_specific_settings": {
     "gecko": {
-      "id": "extension@tabliss.io",
-      "strict_min_version": "54.0"
+      "id": "tabliss@jarnedel-homelab",
+      "strict_min_version": "140.0",
+      "update_url": "https://github.com/jarnedel-homelab/tabliss/releases/latest/download/updates.json",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "chrome_settings_overrides": {

@@ -64,6 +64,11 @@ const config = {
         {
           from: `target/${buildTarget}`,
           filter: (path) => !path.includes("index.html"),
+          // package.json is the single source of truth for the version
+          transform: (content, path) =>
+            path.endsWith("manifest.json")
+              ? JSON.stringify({ ...JSON.parse(content), version }, null, 2)
+              : content,
         },
       ],
     }),
