@@ -33,11 +33,11 @@ Repository secrets used by the workflow:
 
 ## Usage
 
-Install dependencies with `npm install` before running the following scripts.
+Install dependencies with `bun install` before running the following scripts.
 
-- `npm run dev[:target]` Local development server
-- `npm run build[:target]` Production build
-- `npm run translations` Manage translation files
+- `bun run dev[:target]` Local development server
+- `bun run build[:target]` Production build
+- `bun run translations` Manage translation files
 
 To develop with external services you will additionally need to signup for your own API keys
 and enter them into your `.env` file. Get started by copying the example provided `cp .env.example .env`.
